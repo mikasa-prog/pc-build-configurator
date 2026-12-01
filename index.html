@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>装机配置器 · 预算分配与自动选型</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>装机配置器</h1>
+  <p class="sub">选择预算档，按固定占比拆成配件的建议金额，再从型号库里自动挑一套能装上的配置。换档位会立即重算。</p>
+
+  <!-- 四个预算档 + 三个内存方案：内容来自 parts.json，由 app.js 生成 -->
+  <section class="form">
+    <div id="tiers" class="tiers" role="radiogroup" aria-label="预算档"></div>
+    <div class="mem-row">
+      <span class="mem-label">内存方案</span>
+      <div id="mem-plans" class="mem-plans" role="radiogroup" aria-label="内存方案"></div>
+    </div>
+  </section>
+  <p id="tier-note" class="tier-note"></p>
+  <p id="mem-note" class="tier-note"></p>
+
+  <!-- 提示条 -->
+  <p id="hint" class="hint" hidden></p>
+
+  <!-- 结果区：预算分配 -->
+  <section id="result" hidden>
+    <p id="summary" class="summary"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>配件</th>
+          <th>这类占比</th>
+          <th>建议金额</th>
+          <th>允许区间</th>
+          <th>已核价 / 最低</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p id="total" class="total"></p>
+  </section>
+
+  <!-- 结果区：自动选型 -->
+  <section id="build" hidden>
+    <h2>推荐配置<span class="h2-sub">（自动选型，只从有价的型号里挑）</span></h2>
+
+    <!-- 示例数据警示，永远显眼 -->
+    <p id="build-note" class="notice"></p>
+
+    <table class="build-table">
+      <thead>
+        <tr>
+          <th>类别</th>
+          <th>型号</th>
+          <th>单价</th>
+          <th>为什么选它</th>
+        </tr>
+      </thead>
+      <tbody id="build-body"></tbody>
+    </table>
+
+    <p id="build-total" class="total"></p>
+    <ul id="compat-list" class="compat"></ul>
+  </section>
+
+  <p class="foot">
+    占比、缓冲、预算范围在 <code>parts.js</code>；价格在 <code>prices/prices.js</code>；
+    型号规格在 <code>data/catalog.js</code>；兼容规则在 <code>rules/compatibility.js</code>。
+    改完按 F5 刷新。
+  </p>
+</main>
+
+<!-- 数据文件：用 script 方式引入（内容都是 window.X = 数据）。
+     发布版扩展名用 .js，避免静态托管服务器按 MIME 类型拦住 .json 脚本。 -->
+<script src="parts.js"></script>
+<script src="prices/prices.js"></script>
+<script src="data/catalog.js"></script>
+<script src="rules/compatibility.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
